@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
+import { Analytics } from "@vercel/analytics/next";
 
 const defaultUrl = process.env.NEXT_PUBLIC_VERCEL_URL
   ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
@@ -114,6 +115,7 @@ export default function RootLayout({
           <Toaster />
           <PWAInstallPrompt />
           {children}
+          <Analytics />
         </ThemeProvider>
         
         {/* Service Worker Registration - Optimized */}
